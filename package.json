@@ -1,0 +1,34 @@
+{
+  "name": "ai-usage-monitor",
+  "version": "0.1.0",
+  "description": "macOS menubar monitor for local AI assistant usage, quota, and token consumption.",
+  "main": "dist/main/index.js",
+  "type": "commonjs",
+  "bin": {
+    "ai-usage-monitor": "bin/ai-usage-monitor.js"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/copy-renderer.mjs",
+    "dev": "npm run build && electron .",
+    "start": "electron .",
+    "postinstall": "npm run build",
+    "setup": "npm run build && node scripts/install-launch-agent.mjs",
+    "stop": "node scripts/uninstall-launch-agent.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "usage",
+    "menubar",
+    "electron",
+    "claude",
+    "codex"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "^37.0.0",
+    "typescript": "^5.8.0"
+  }
+}
